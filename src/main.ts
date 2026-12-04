@@ -9,7 +9,9 @@ const pinia = createPinia()
 const app = createApp(App)
 
 I18nManager.init(i18n)
-localStorage.setItem('language', import.meta.env.VITE_DEFAULT_LOCALE)
+if (!localStorage.getItem('language') || localStorage.getItem('language') === undefined) {
+  localStorage.setItem('language', import.meta.env.VITE_DEFAULT_LOCALE)
+}
 app.use(i18n)
 app.use(pinia)
 app.mount('#app')
