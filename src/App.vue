@@ -8,7 +8,7 @@ import Contant from '@/sections/Contant.vue'
 import { onBeforeMount } from 'vue'
 onBeforeMount(() => {
   if (!localStorage.getItem('language') || localStorage.getItem('language') === undefined) {
-    localStorage.setItem('language', import.meta.env.VITE_DEFAULT_LOCALE)
+    localStorage.setItem('language', 'en')
   }
 })
 </script>
