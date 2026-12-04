@@ -30,6 +30,7 @@ const onLanguageChange = async (event: Event) => {
         :key="loc"
         :value="loc"
         class="bg-background text-foreground"
+        :selected="loc === currentLanguage"
       >
         {{ loc?.toUpperCase() }}
       </option>
