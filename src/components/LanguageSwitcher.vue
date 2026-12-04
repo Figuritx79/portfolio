@@ -2,16 +2,15 @@
 import { ChevronDown, Globe } from 'lucide-vue-next'
 import I18nManager from '@/i18n/manger'
 import { useI18n } from 'vue-i18n'
+import { useLanguageStore } from '@/store/language-store'
 
-const { locale, t } = useI18n({ useScope: 'global' })
+const { t } = useI18n({ useScope: 'global' })
 const supportedLocales = I18nManager.supportedLocales
-const switchLanguage = async (newLocale: string) => {
-  await I18nManager.setLocale(newLocale)
-}
+const { setLanguage, currentLanguage } = useLanguageStore()
 
-const onLanguageChange = (event: Event) => {
+const onLanguageChange = async (event: Event) => {
   const target = event.target as HTMLSelectElement
-  switchLanguage(target.value)
+  await setLanguage(target.value)
 }
 </script>
 
@@ -21,7 +20,7 @@ const onLanguageChange = (event: Event) => {
   >
     <Globe class="pointer-events-none absolute left-2.5 size-4 shrink-0" aria-hidden="true" />
     <select
-      :value="locale"
+      :value="currentLanguage"
       @change="onLanguageChange"
       :aria-label="t('common.selectLanguage')"
       class="appearance-none bg-transparent py-2 pl-8 pr-7 outline-none cursor-pointer"
