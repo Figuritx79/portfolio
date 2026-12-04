@@ -3,10 +3,12 @@ import { ChevronDown, Globe } from 'lucide-vue-next'
 import I18nManager from '@/i18n/manger'
 import { useI18n } from 'vue-i18n'
 import { useLanguageStore } from '@/store/language-store'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n({ useScope: 'global' })
 const supportedLocales = I18nManager.supportedLocales
-const { setLanguage, currentLanguage } = useLanguageStore()
+const { currentLanguage } = storeToRefs(useLanguageStore())
+const { setLanguage } = useLanguageStore()
 
 const onLanguageChange = async (event: Event) => {
   const target = event.target as HTMLSelectElement
